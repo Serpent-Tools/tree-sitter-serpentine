@@ -4,9 +4,13 @@
   inputs = {
     nixpkgs. url = "github:nixos/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
+    serpentine = {
+        url = "github:Serpent-Tools/serpentine";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
+  outputs = { self, nixpkgs, flake-utils, serpentine }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
@@ -16,6 +20,7 @@
           buildInputs = with pkgs; [
             nodejs
             tree-sitter
+            serpentine.packages.${system}.default
           ];
         };
       }

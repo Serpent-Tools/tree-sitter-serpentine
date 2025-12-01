@@ -1,0 +1,10 @@
+export DEFAULT = Image("alpine:latest")
+    > Exec("apk add git tree-sitter-cli nodejs gcc musl-dev")
+    > Exec("git clone https://github.com/Serpent-Tools/serpentine.git /serpentine")
+    > WorkingDir("/grammar")
+    > With(FromHost("."), ".")
+    > Exec("tree-sitter generate")
+    > Exec("tree-sitter build")
+    > ExecSh("tree-sitter parse /serpentine/test_cases/positive/*")
+    > ExecSh("tree-sitter parse /serpentine/test_cases/live/*")
+    > ExecSh("tree-sitter parse /serpentine/ci/*");
