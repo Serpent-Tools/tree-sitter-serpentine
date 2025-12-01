@@ -1,0 +1,40 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "serpentine",
+      "camelcase": "Serpentine",
+      "title": "Serpentine",
+      "scope": "source.serpentine",
+      "file-types": [
+        "snek"
+      ],
+      "injection-regex": "^serpentine$",
+      "class-name": "TreeSitterSerpentine"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Snek (Serpentine DSL) ",
+    "authors": [
+      {
+        "name": "Viv",
+        "email": "vivax3794@protonmail.com",
+        "url": "https://github.com/vivax3794/"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/serpent-Tools/tree-sitter-serpentine"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
