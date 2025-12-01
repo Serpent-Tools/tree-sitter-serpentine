@@ -12,7 +12,7 @@ function sepBy(sep, rule) {
 }
 
 module.exports = grammar({
-  name: "serpentine",
+  name: "snek",
 
   extras: $ => [
     /\s/,
@@ -43,13 +43,14 @@ module.exports = grammar({
     function_definition: $ => seq(
       optional("export"),
       "def",
-      $.identifier,
+      field("name", $.identifier),
       "(",
-      optional(sepBy(",", $.identifier)),
+      optional(sepBy(",", field("paramater", $.identifier))),
       ")",
+      field("body", seq(
       "{",
       repeat($.statement),
-      "}"
+      "}"))
     ),
     label_definition: $ => seq(
       optional("export"),

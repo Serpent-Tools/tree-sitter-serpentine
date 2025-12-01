@@ -8,3 +8,5 @@ export DEFAULT = Image("alpine:latest")
     > ExecSh("tree-sitter parse /serpentine/test_cases/positive/*")
     > ExecSh("tree-sitter parse /serpentine/test_cases/live/*")
     > ExecSh("tree-sitter parse /serpentine/ci/*");
+
+import "hello" as nice;

@@ -2,15 +2,15 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "serpentine",
-      "camelcase": "Serpentine",
-      "title": "Serpentine",
-      "scope": "source.serpentine",
+      "name": "snek",
+      "camelcase": "Snek",
+      "title": "Snek",
+      "scope": "source.snek",
       "file-types": [
         "snek"
       ],
-      "injection-regex": "^serpentine$",
-      "class-name": "TreeSitterSerpentine"
+      "injection-regex": "^snek$",
+      "class-name": "TreeSitterSnek"
     }
   ],
   "metadata": {
