@@ -15,7 +15,10 @@
     in
     {
       devShells.x86_64-linux.default = pkgs.mkShell {
-        packages = [ pkgs.serpentine ];
+        packages = [
+          pkgs.serpentine
+          pkgs.tree-sitter
+        ];
       };
     };
 }

@@ -105,6 +105,14 @@
         "required": false,
         "types": [
           {
+            "type": "=",
+            "named": false
+          },
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           }
@@ -262,16 +270,7 @@
     }
   },
   {
-    "type": "string",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "!",
-    "named": false
-  },
-  {
-    "type": "\"",
     "named": false
   },
   {
@@ -334,6 +333,10 @@
   {
     "type": "return",
     "named": false
+  },
+  {
+    "type": "string",
+    "named": true
   },
   {
     "type": "{",

@@ -7,11 +7,7 @@ grammar = Image("alpine:latest")
     > Exec("tree-sitter build");
 
 def TestFiles(files) {
-    return grammar > Exec(Join(
-        "tree-sitter parse ", 
-        files, 
-        " 2>&1 | tee /dev/stderr | grep -q ERROR && { exit 1; }"
-    ));
+    return grammar > Exec(Join("tree-sitter parse -q '", files, "'"));
 }
 
 export DEFAULT = All(

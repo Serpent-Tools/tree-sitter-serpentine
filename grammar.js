@@ -1,6 +1,6 @@
 /**
  * @file Snek (Serpentine DSL) 
- * @author Viv <vivax3794@protonmail.com>
+ * @author Viv <contact@vivax.dev>
  * @license MIT
  */
 
@@ -45,7 +45,7 @@ module.exports = grammar({
       "def",
       field("name", $.identifier),
       "(",
-      optional(sepBy(",", field("paramater", $.identifier))),
+      optional(sepBy(",", field("paramater", seq($.identifier, optional(seq("=", $.expression)))))),
       ")",
       field("body", seq(
       "{",
@@ -91,7 +91,7 @@ module.exports = grammar({
     path: $ => sepBy("::", $.identifier),
     identifier: $ => /[a-zA-Z][a-zA-Z0-9_\-]*/,
     number: $ => /-?[0-9]+/,
-    string: $ => seq('"', /[^"]*/, '"'),
+    string: $ => token(seq('"', repeat(choice(/[^"\\]/, /\\./)), '"')),
 
     comment: $ => token(choice(
       seq("//", /[^\n]*/),
