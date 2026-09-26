@@ -1,3 +1,5 @@
+.direnv
+
 # Rust artifacts
 target/
 Cargo.lock
@@ -48,3 +50,4 @@ zig-out/
 *.tar.gz
 *.tgz
 *.zip
+
